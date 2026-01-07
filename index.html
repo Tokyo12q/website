@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ماڵپەڕێکی سادەی پلانی خوێندن بە بەکارهێنانی HTML، CSS، و JavaScript." />
+  <title>پلانی خوێندن</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">SP</span>
+      <div>
+        <h1>پلانی خوێندن</h1>
+        <p class="subtitle">بابەتەکانت ڕێکبخە، ئەرکەکان بەدواداچوون بکە، و ڕێکخراو بمێنەوە</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#planner">پلان</a>
+      <a href="#tasks">ئەرکەکان</a>
+      <a href="#help">یارمەتیدان</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section id="planner" class="card">
+      <h2>زیادکردنی ئەرکی خوێندن</h2>
+
+      <form id="taskForm" class="form">
+        <div class="row">
+          <div class="field">
+            <label for="title">ناونیشانی ئەرک</label>
+            <input id="title" name="title" type="text" placeholder="نموونە: پێداچوونەوەی بەشی ٢" required />
+            <small class="hint" id="titleHint">پێویستە</small>
+          </div>
+          <div class="field">
+            <label for="subject">بابەت</label>
+            <select id="subject" name="subject" required>
+              <option value="" selected disabled>بابەت هەڵبژێرە</option>
+              <option>پڕۆگرامسازی وێب</option>
+              <option>داتابەیس</option>
+              <option>تۆڕ</option>
+              <option>زیرەکی دەستکرد</option>
+              <option>هی تر</option>
+            </select>
+            <small class="hint">پێویستە</small>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="due">ڕۆژی کۆتایی</label>
+            <input id="due" name="due" type="date" required />
+            <small class="hint">پێویستە</small>
+          </div>
+          <div class="field">
+            <label for="priority">گرنگی</label>
+            <select id="priority" name="priority" required>
+              <option value="" selected disabled>گرنگی هەڵبژێرە</option>
+              <option>زۆر گرنگ</option>
+              <option>مامناوەند</option>
+              <option>کەم گرنگ</option>
+            </select>
+            <small class="hint">پێویستە</small>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="notes">تێبینی</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="ئارەزوومەندانە: سەر چی سەرنج بدەیت..."></textarea>
+            <small class="hint">ئارەزوومەندانە</small>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="addBtn">زیادکردنی ئەرک</button>
+          <button type="button" class="btn" id="clearBtn">سڕینەوەی هەموو</button>
+        </div>
+
+        <p class="status" id="statusMsg"></p>
+      </form>
+    </section>
+
+    <section id="tasks" class="card">
+      <div class="tasksHeader">
+        <div>
+          <h2>ئەرکەکانت</h2>
+          <p class="muted" id="countText">٠ ئەرک</p>
+        </div>
+
+        <div class="controls">
+          <div class="miniField">
+            <label for="filterSubject">پاڵاوتن</label>
+            <select id="filterSubject">
+              <option value="All" selected>هەموو</option>
+              <option>پڕۆگرامسازی وێب</option>
+              <option>داتابەیس</option>
+              <option>تۆڕ</option>
+              <option>زیرەکی دەستکرد</option>
+              <option>هی تر</option>
+            </select>
+          </div>
+          <div class="miniField">
+            <label for="searchText">گەڕان</label>
+            <input id="searchText" type="text" placeholder="گەڕان بە ناونیشان..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table class="table" id="taskTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>ناونیشان</th>
+              <th>بابەت</th>
+              <th>ڕۆژی کۆتایی</th>
+              <th>گرنگی</th>
+              <th>دۆخ</th>
+              <th>کردار</th>
+            </tr>
+          </thead>
+          <tbody id="taskBody"></tbody>
+        </table>
+      </div>
+
+      <div class="legend">
+        <span class="chip high">زۆر گرنگ</span>
+        <span class="chip med">مامناوەند</span>
+        <span class="chip low">کەم گرنگ</span>
+        <span class="chip done">تەواوبوو</span>
+      </div>
+    </section>
+
+    <aside class="card side">
+      <h2>زانیاری ڕاستەوخۆ</h2>
+      <div class="infoBox" id="sizeBox">پانی: 0 px ، بەرزی: 0 px</div>
+
+      <h3 id="help">چۆن بەکاریبهێنرێت</h3>
+      <ol class="steps">
+        <li>فۆرمەکە پڕبکە و “زیادکردنی ئەرک” داگرە.</li>
+        <li>پاڵاوتن و گەڕان بەکاربهێنە بۆ دۆزینەوەی ئەرکەکان.</li>
+        <li>“تەواوبوو” بکە بۆ نیشانکردنی تەواوبوون، یان “سڕینەوە”.</li>
+      </ol>
+
+      <div class="miniCard" id="tipCard">
+        <h4>ئامۆژگاری</h4>
+        <p id="tipText">ماوسەکەت بخە سەر ئەم کارتە.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>پلانی خوێندن • HTML + CSS + JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
